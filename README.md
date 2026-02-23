@@ -155,9 +155,19 @@ npm install && npm run dev
 - [ ] Phase 9: Advanced features (ML, security)
 - [ ] Phase 10: Documentation & presentation
 
+## Disclaimer
+
+This project is provided **strictly for demonstration and educational purposes only**. It is not intended for production use, commercial deployment, or integration into any safety-critical, vehicle, or fleet management system.
+
+The author makes no warranties, express or implied, regarding the accuracy, completeness, reliability, or suitability of this code for any purpose. Use of this code is entirely at your own risk.
+
+**The author shall not be held liable for any damages, losses, claims, or consequences — direct, indirect, incidental, or otherwise — arising from the use, misuse, or inability to use this code or any derivative works.**
+
+By using or referencing this project, you acknowledge and agree to this disclaimer.
+
 ## License
 
-This project is for demonstration purposes.
+This project is for demonstration purposes only and is not licensed for production use.
 
 ## Author
 
