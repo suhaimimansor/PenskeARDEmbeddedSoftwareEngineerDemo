@@ -1,0 +1,13 @@
+{
+  "name": "ard-dashboard",
+  "version": "0.1.0",
+  "description": "Fleet Vehicle Diagnostics & Telematics Dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'TODO: Configure frontend framework'",
+    "build": "echo 'TODO: Configure build'",
+    "test": "echo 'TODO: Configure tests'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

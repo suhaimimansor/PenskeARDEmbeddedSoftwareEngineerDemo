@@ -1,0 +1,74 @@
+version: '3.8'
+
+# Fleet Vehicle Diagnostics & Telematics Platform
+# Local development environment
+
+services:
+  # MQTT Broker for vehicle-to-edge communication
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+  # Edge Gateway - vehicle-side data collection
+  edge-gateway:
+    build: ./edge-gateway
+    ports:
+      - "8001:8001"
+    environment:
+      - MQTT_BROKER_HOST=mqtt-broker
+      - MQTT_BROKER_PORT=1883
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - mqtt-broker
+      - backend
+
+  # Backend API and Diagnostics Engine
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://ard:ard_dev@postgres:5432/ard_diagnostics
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+
+  # Dashboard - Web frontend
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  # PostgreSQL with TimescaleDB
+  postgres:
+    image: timescale/timescaledb:latest-pg15
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=ard
+      - POSTGRES_PASSWORD=ard_dev
+      - POSTGRES_DB=ard_diagnostics
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis for caching and task queue
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+  postgres_data:
+  redis_data:
